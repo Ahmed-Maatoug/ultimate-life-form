@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="theme-color" content="#0a0a1a">
+  <meta name="description" content="Ultimate Life Form - Solo Leveling Inspired Fitness Transformation Tracker">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="ULF Tracker">
+  <title>🧬 Ultimate Life Form — Operation: Ascension</title>
+  
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🧬</text></svg>">
+  <link rel="manifest" href="manifest.json">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700&family=Orbitron:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="solo-leveling-theme">
+  <div id="app">
+    <div id="system-notification" class="system-notification hidden">
+      <div class="notif-icon">⚔️</div>
+      <div class="notif-content">
+        <div class="notif-title" id="notif-title"></div>
+        <div class="notif-message" id="notif-message"></div>
+      </div>
+    </div>
+    
+    <div id="level-up-overlay" class="level-up-overlay hidden">
+      <div class="level-up-content">
+        <div class="level-up-icon">⚡</div>
+        <div class="level-up-text">LEVEL UP!</div>
+        <div class="level-up-level" id="level-up-level"></div>
+        <div class="level-up-title" id="level-up-title"></div>
+        <button class="btn-primary" onclick="app.dismissLevelUp()">CONTINUE</button>
+      </div>
+    </div>
+
+    <main id="main-content">
+      <!-- PAGE 1: Status Window -->
+      <section class="page active" id="page-status">
+        <div class="status-header">
+          <div class="status-title-bar">
+            <span class="status-label">STATUS WINDOW</span>
+            <span class="status-date" id="status-date"></span>
+          </div>
+        </div>
+        
+        <div class="player-info-card card">
+          <div class="player-header">
+            <div class="player-avatar" id="player-avatar">A</div>
+            <div class="player-details">
+              <h1 class="player-name" id="player-name">Ahmed</h1>
+              <div class="player-title" id="player-title">E-Rank Hunter</div>
+              <div class="player-phase" id="player-phase">Phase I: Awakening</div>
+            </div>
+            <div class="player-level">
+              <div class="level-badge" id="player-level">1</div>
+              <div class="level-label">LEVEL</div>
+            </div>
+          </div>
+          <div class="xp-bar-container">
+            <div class="xp-bar-fill" id="xp-bar" style="width: 0%"></div>
+          </div>
+          <div class="xp-text" id="xp-text">0 / 200 XP</div>
+        </div>
+
+        <div class="stats-grid">
+          <div class="stat-card card">
+            <div class="stat-icon">⚔️</div>
+            <div class="stat-name">STR</div>
+            <div class="stat-value" id="stat-str">1</div>
+            <div class="stat-bar"><div class="stat-bar-fill str-fill" id="stat-str-bar" style="width:1%"></div></div>
+          </div>
+          <div class="stat-card card">
+            <div class="stat-icon">❤️</div>
+            <div class="stat-name">END</div>
+            <div class="stat-value" id="stat-end">1</div>
+            <div class="stat-bar"><div class="stat-bar-fill end-fill" id="stat-end-bar" style="width:1%"></div></div>
+          </div>
+          <div class="stat-card card">
+            <div class="stat-icon">💨</div>
+            <div class="stat-name">AGI</div>
+            <div class="stat-value" id="stat-agi">1</div>
+            <div class="stat-bar"><div class="stat-bar-fill agi-fill" id="stat-agi-bar" style="width:1%"></div></div>
+          </div>
+          <div class="stat-card card">
+            <div class="stat-icon">🛡️</div>
+            <div class="stat-name">VIT</div>
+            <div class="stat-value" id="stat-vit">1</div>
+            <div class="stat-bar"><div class="stat-bar-fill vit-fill" id="stat-vit-bar" style="width:1%"></div></div>
+          </div>
+          <div class="stat-card card">
+            <div class="stat-icon">🧠</div>
+            <div class="stat-name">WIL</div>
+            <div class="stat-value" id="stat-wil">1</div>
+            <div class="stat-bar"><div class="stat-bar-fill wil-fill" id="stat-wil-bar" style="width:1%"></div></div>
+          </div>
+        </div>
+
+        <div class="daily-summary card">
+          <h3 class="card-title">📋 Today's Summary</h3>
+          <div class="summary-stats">
+            <div class="summary-item">
+              <span class="summary-label">Quests</span>
+              <span class="summary-value" id="summary-quests">0/8</span>
+            </div>
+            <div class="summary-item">
+              <span class="summary-label">XP Today</span>
+              <span class="summary-value" id="summary-xp">0</span>
+            </div>
+            <div class="summary-item">
+              <span class="summary-label">Streak</span>
+              <span class="summary-value" id="summary-streak">🔥 0</span>
+            </div>
+            <div class="summary-item">
+              <span class="summary-label">Weight</span>
+              <span class="summary-value" id="summary-weight">114 kg</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="system-message card">
+          <div class="system-msg-header">💀 SYSTEM</div>
+          <p class="system-msg-text" id="system-message">The hunt begins. Complete your daily quests to grow stronger.</p>
+        </div>
+      </section>
+
+      <!-- PAGE 2: Daily Quests -->
+      <section class="page" id="page-quests">
+        <div class="page-header">
+          <h2 class="page-title">⚔️ DAILY QUESTS</h2>
+          <div class="quest-date" id="quest-date"></div>
+        </div>
+        
+        <div class="quest-xp-summary card">
+          <div class="quest-xp-earned">
+            <span class="quest-xp-label">XP Available Today</span>
+            <span class="quest-xp-value" id="quest-xp-available">245</span>
+          </div>
+          <div class="quest-xp-earned">
+            <span class="quest-xp-label">XP Earned</span>
+            <span class="quest-xp-value" id="quest-xp-earned">0</span>
+          </div>
+        </div>
+
+        <div class="quest-list" id="quest-list">
+          <!-- Dynamically generated by app.js -->
+        </div>
+
+        <div class="quest-actions">
+          <button class="btn-confirm" id="confirm-day-btn" onclick="app.confirmDay()">
+            ⚡ CONFIRM & CLAIM REWARDS
+          </button>
+        </div>
+        
+        <div class="quest-history card">
+          <h3 class="card-title">📜 Quest Log</h3>
+          <div class="quest-log" id="quest-log">
+            <!-- Filled by app.js -->
+          </div>
+        </div>
+      </section>
+
+      <!-- PAGE 3: Training -->
+      <section class="page" id="page-training">
+        <div class="page-header">
+          <h2 class="page-title">💪 TRAINING PROGRAM</h2>
+          <div class="training-day" id="training-day-title">Monday — Push Day</div>
+        </div>
+
+        <div class="training-nav">
+          <button class="training-day-btn active" data-day="0" onclick="app.showTrainingDay(0)">Mon</button>
+          <button class="training-day-btn" data-day="1" onclick="app.showTrainingDay(1)">Tue</button>
+          <button class="training-day-btn" data-day="2" onclick="app.showTrainingDay(2)">Wed</button>
+          <button class="training-day-btn" data-day="3" onclick="app.showTrainingDay(3)">Thu</button>
+          <button class="training-day-btn" data-day="4" onclick="app.showTrainingDay(4)">Fri</button>
+          <button class="training-day-btn" data-day="5" onclick="app.showTrainingDay(5)">Sat</button>
+          <button class="training-day-btn" data-day="6" onclick="app.showTrainingDay(6)">Sun</button>
+        </div>
+
+        <div class="training-info card">
+          <div class="training-focus" id="training-focus"></div>
+          <div class="training-duration" id="training-duration"></div>
+        </div>
+
+        <div class="exercise-list" id="exercise-list">
+          <!-- Dynamically generated -->
+        </div>
+
+        <div class="rest-timer-container hidden" id="rest-timer-container">
+          <div class="rest-timer-display" id="rest-timer-display">01:30</div>
+          <div class="rest-timer-controls">
+            <button class="btn-timer" onclick="app.startTimer(60)">1:00</button>
+            <button class="btn-timer" onclick="app.startTimer(90)">1:30</button>
+            <button class="btn-timer" onclick="app.startTimer(120)">2:00</button>
+            <button class="btn-timer" onclick="app.stopTimer()">Stop</button>
+          </div>
+        </div>
+
+        <button class="btn-floating" id="timer-toggle-btn" onclick="app.toggleTimer()">
+          ⏱️
+        </button>
+      </section>
+
+      <!-- PAGE 4: Nutrition -->
+      <section class="page" id="page-nutrition">
+        <div class="page-header">
+          <h2 class="page-title">🍗 NUTRITION PROTOCOL</h2>
+          <div class="nutrition-target">Target: 2200-2400 kcal | 180g Protein</div>
+        </div>
+
+        <div class="macro-overview card">
+          <h3 class="card-title">📊 Daily Macros Target</h3>
+          <div class="macro-bars">
+            <div class="macro-item">
+              <div class="macro-label">Protein</div>
+              <div class="macro-bar"><div class="macro-bar-fill protein-fill" id="macro-protein-bar" style="width:0%"></div></div>
+              <div class="macro-value" id="macro-protein-val">0 / 180g</div>
+            </div>
+            <div class="macro-item">
+              <div class="macro-label">Carbs</div>
+              <div class="macro-bar"><div class="macro-bar-fill carbs-fill" id="macro-carbs-bar" style="width:0%"></div></div>
+              <div class="macro-value" id="macro-carbs-val">0 / 200g</div>
+            </div>
+            <div class="macro-item">
+              <div class="macro-label">Fat</div>
+              <div class="macro-bar"><div class="macro-bar-fill fat-fill" id="macro-fat-bar" style="width:0%"></div></div>
+              <div class="macro-value" id="macro-fat-val">0 / 65g</div>
+            </div>
+            <div class="macro-item">
+              <div class="macro-label">Calories</div>
+              <div class="macro-bar"><div class="macro-bar-fill cal-fill" id="macro-cal-bar" style="width:0%"></div></div>
+              <div class="macro-value" id="macro-cal-val">0 / 2300 kcal</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="nutrition-tabs">
+          <button class="nutrition-tab active" data-tab="meals" onclick="app.showNutritionTab('meals')">📋 Meal Plan</button>
+          <button class="nutrition-tab" data-tab="tracker" onclick="app.showNutritionTab('tracker')">✏️ Tracker</button>
+          <button class="nutrition-tab" data-tab="grocery" onclick="app.showNutritionTab('grocery')">🛒 Grocery</button>
+          <button class="nutrition-tab" data-tab="guide" onclick="app.showNutritionTab('guide')">📖 Guide</button>
+        </div>
+
+        <div class="nutrition-content" id="nutrition-content">
+          <!-- Tab content generated by app.js -->
+        </div>
+      </section>
+
+      <!-- PAGE 5: Progress -->
+      <section class="page" id="page-progress">
+        <div class="page-header">
+          <h2 class="page-title">📊 PROGRESS TRACKER</h2>
+        </div>
+
+        <div class="progress-tabs">
+          <button class="progress-tab active" data-tab="overview" onclick="app.showProgressTab('overview')">📈 Overview</button>
+          <button class="progress-tab" data-tab="weight" onclick="app.showProgressTab('weight')">⚖️ Weight</button>
+          <button class="progress-tab" data-tab="achievements" onclick="app.showProgressTab('achievements')">🏆 Achievements</button>
+          <button class="progress-tab" data-tab="body" onclick="app.showProgressTab('body')">📏 Body</button>
+        </div>
+
+        <div class="progress-content" id="progress-content">
+          <!-- Tab content generated by app.js -->
+        </div>
+      </section>
+
+      <!-- PAGE 6: System Protocol & Advice -->
+      <section class="page" id="page-protocol">
+        <div class="page-header">
+          <h2 class="page-title">📜 SYSTEM PROTOCOL</h2>
+          <div style="font-size:12px;color:var(--text-secondary);">Daily Routine Schedule & Tactical Directives</div>
+        </div>
+
+        <div class="protocol-content" id="protocol-content">
+          <!-- Dynamically generated by app.js -->
+        </div>
+      </section>
+    </main>
+
+    <nav id="bottom-nav" class="bottom-nav">
+      <button class="nav-item active" data-page="status" id="nav-status" onclick="app.navigateTo('status')">
+        <span class="nav-icon">👤</span>
+        <span class="nav-label">Status</span>
+      </button>
+      <button class="nav-item" data-page="quests" id="nav-quests" onclick="app.navigateTo('quests')">
+        <span class="nav-icon">⚔️</span>
+        <span class="nav-label">Quests</span>
+      </button>
+      <button class="nav-item" data-page="training" id="nav-training" onclick="app.navigateTo('training')">
+        <span class="nav-icon">💪</span>
+        <span class="nav-label">Training</span>
+      </button>
+      <button class="nav-item" data-page="nutrition" id="nav-nutrition" onclick="app.navigateTo('nutrition')">
+        <span class="nav-icon">🍗</span>
+        <span class="nav-label">Nutrition</span>
+      </button>
+      <button class="nav-item" data-page="progress" id="nav-progress" onclick="app.navigateTo('progress')">
+        <span class="nav-icon">📊</span>
+        <span class="nav-label">Progress</span>
+      </button>
+      <button class="nav-item" data-page="protocol" id="nav-protocol" onclick="app.navigateTo('protocol')">
+        <span class="nav-icon">📜</span>
+        <span class="nav-label">Protocol</span>
+      </button>
+    </nav>
+  </div>
+  
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+  <script>
+    var app;
+    document.addEventListener('DOMContentLoaded', function() {
+      if (!window.app) {
+        app = new App();
+        window.app = app;
+      }
+    });
+    if (document.readyState === 'complete' || document.readyState === 'interactive') {
+      if (!window.app) {
+        app = new App();
+        window.app = app;
+      }
+    }
+    // Register Service Worker for PWA
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.register('/sw.js').catch(function(e) {
+        console.log('SW registration failed:', e);
+      });
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,1578 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&family=Orbitron:wght@700;900&family=Rajdhani:wght@600;700&display=swap');
+
+:root {
+  --bg-primary: #0a0a1a;
+  --bg-secondary: #0d1117;
+  --bg-card: #161b22;
+  --bg-card-hover: #1c2333;
+  --bg-card-glass: rgba(22, 27, 34, 0.85);
+  --border-subtle: rgba(0, 212, 255, 0.1);
+  --border-glow: rgba(0, 212, 255, 0.3);
+  --primary: #00d4ff;
+  --secondary: #7b2ff7;
+  --accent-green: #00ff88;
+  --accent-orange: #ff6b35;
+  --accent-red: #ff3366;
+  --accent-gold: #ffd700;
+  --text-primary: #e6edf3;
+  --text-secondary: #8b949e;
+  --text-muted: #484f58;
+  --gradient-xp: linear-gradient(90deg, #00d4ff, #7b2ff7);
+  --gradient-hero: linear-gradient(135deg, #0a0a1a 0%, #0d1b2a 50%, #1a0a2e 100%);
+  --shadow-glow: 0 0 20px rgba(0, 212, 255, 0.15);
+  --shadow-glow-strong: 0 0 40px rgba(0, 212, 255, 0.3);
+}
+
+/* 1. Reset & Base */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  font-family: 'Inter', sans-serif;
+  overflow-x: hidden;
+  min-height: 100vh;
+}
+
+.solo-leveling-theme {
+  background: var(--gradient-hero);
+  min-height: 100vh;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+::selection {
+  background-color: var(--primary);
+  color: var(--bg-primary);
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg-secondary);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--primary);
+  border-radius: 3px;
+}
+
+/* 2. App Container */
+#app {
+  max-width: 480px;
+  margin: 0 auto;
+  min-height: 100vh;
+  position: relative;
+  padding-bottom: 80px;
+}
+
+#main-content {
+  padding: 16px;
+  padding-top: 8px;
+}
+
+/* 3. System Notification */
+.system-notification {
+  position: fixed;
+  top: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 1000;
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-glow);
+  border-radius: 12px;
+  padding: 16px 24px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  box-shadow: var(--shadow-glow-strong);
+  animation: slideDown 0.5s ease;
+}
+
+.system-notification.hidden {
+  display: none;
+}
+
+.notif-icon {
+  font-size: 28px;
+}
+
+.notif-title {
+  font-family: 'Rajdhani', sans-serif;
+  color: var(--primary);
+  font-size: 14px;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+}
+
+.notif-message {
+  color: var(--text-secondary);
+  font-size: 13px;
+}
+
+@keyframes slideDown {
+  from {
+    transform: translateY(-100%) translateX(-50%);
+  }
+  to {
+    transform: translateY(0) translateX(-50%);
+  }
+}
+
+/* 4. Level Up Overlay */
+.level-up-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.9);
+  z-index: 2000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  backdrop-filter: blur(10px);
+}
+
+.level-up-overlay.hidden {
+  display: none;
+}
+
+.level-up-content {
+  text-align: center;
+  animation: levelUpPulse 0.8s ease;
+}
+
+.level-up-icon {
+  font-size: 80px;
+  animation: float 2s ease-in-out infinite;
+}
+
+.level-up-text {
+  font-family: 'Orbitron', sans-serif;
+  font-size: 48px;
+  color: var(--primary);
+  text-shadow: 0 0 30px var(--primary);
+  margin: 16px 0;
+}
+
+.level-up-level {
+  font-family: 'Orbitron', sans-serif;
+  font-size: 72px;
+  background: var(--gradient-xp);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  margin: 8px 0;
+}
+
+.level-up-title {
+  font-family: 'Rajdhani', sans-serif;
+  font-size: 24px;
+  color: var(--accent-gold);
+}
+
+@keyframes levelUpPulse {
+  0% { transform: scale(0.5); opacity: 0; }
+  70% { transform: scale(1.1); }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+@keyframes float {
+  0% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+  100% { transform: translateY(0); }
+}
+
+/* 5. Bottom Navigation */
+.bottom-nav {
+  position: fixed;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 100%;
+  max-width: 480px;
+  background-color: var(--bg-card);
+  background: rgba(22, 27, 34, 0.85); /* fallback */
+  backdrop-filter: blur(20px);
+  border-top: 1px solid var(--border-subtle);
+  display: flex;
+  justify-content: space-around;
+  padding: 8px 0 env(safe-area-inset-bottom) 0;
+  z-index: 100;
+}
+
+.nav-item {
+  background: none;
+  border: none;
+  color: var(--text-muted);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  padding: 8px 12px;
+  cursor: pointer;
+  transition: all 0.3s;
+  font-size: 10px;
+  font-family: 'Rajdhani', sans-serif;
+  letter-spacing: 1px;
+  position: relative;
+}
+
+.nav-item.active {
+  color: var(--primary);
+}
+
+.nav-item.active::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 20px;
+  height: 2px;
+  background: var(--primary);
+  border-radius: 2px;
+  box-shadow: 0 0 10px var(--primary);
+}
+
+.nav-icon {
+  font-size: 22px;
+}
+
+.nav-label {
+  font-size: 10px;
+  text-transform: uppercase;
+}
+
+/* 6. Page Structure */
+.page {
+  display: none;
+  animation: fadeIn 0.3s ease;
+}
+
+.page.active {
+  display: block;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.page-header {
+  margin-bottom: 20px;
+}
+
+.page-title {
+  font-family: 'Rajdhani', sans-serif;
+  font-size: 24px;
+  font-weight: 700;
+  color: var(--primary);
+  text-transform: uppercase;
+  letter-spacing: 3px;
+}
+
+/* 7. Cards */
+.card {
+  background-color: var(--bg-card);
+  border-radius: 16px;
+  padding: 20px;
+  margin-bottom: 16px;
+  border: 1px solid var(--border-subtle);
+  transition: all 0.3s;
+  position: relative;
+  overflow: hidden;
+}
+
+.card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: var(--gradient-xp);
+  opacity: 0.5;
+}
+
+.card:hover {
+  border-color: var(--border-glow);
+  box-shadow: var(--shadow-glow);
+}
+
+.card-title {
+  font-family: 'Rajdhani', sans-serif;
+  font-size: 16px;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  color: var(--primary);
+  margin-bottom: 12px;
+}
+
+/* 8. Status Page Specific */
+.status-header {
+  margin-bottom: 12px;
+}
+
+.status-title-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.status-label {
+  font-family: 'Orbitron', sans-serif;
+  font-size: 18px;
+  color: var(--primary);
+  letter-spacing: 4px;
+  text-shadow: 0 0 20px rgba(0, 212, 255, 0.5);
+}
+
+.status-date {
+  color: var(--text-secondary);
+  font-size: 12px;
+  font-family: 'Inter', sans-serif;
+}
+
+.player-info-card {
+  position: relative;
+}
+
+.player-header {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 16px;
+}
+
+.player-avatar {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: var(--gradient-xp);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 24px;
+  font-weight: bold;
+  font-family: 'Orbitron', sans-serif;
+  color: var(--bg-primary);
+  box-shadow: var(--shadow-glow);
+}
+
+.player-details {
+  flex: 1;
+}
+
+.player-name {
+  font-family: 'Rajdhani', sans-serif;
+  font-size: 24px;
+  font-weight: 700;
+  margin: 0;
+  color: var(--text-primary);
+}
+
+.player-title {
+  font-size: 13px;
+  color: var(--accent-gold);
+  font-family: 'Rajdhani', sans-serif;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+}
+
+.player-phase {
+  font-size: 11px;
+  color: var(--text-secondary);
+  margin-top: 2px;
+}
+
+.player-level {
+  text-align: center;
+}
+
+.level-badge {
+  font-family: 'Orbitron', sans-serif;
+  font-size: 32px;
+  font-weight: 900;
+  background: var(--gradient-xp);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  line-height: 1;
+}
+
+.level-label {
+  font-size: 9px;
+  color: var(--text-secondary);
+  text-transform: uppercase;
+  letter-spacing: 3px;
+  font-family: 'Rajdhani', sans-serif;
+}
+
+.xp-bar-container {
+  height: 8px;
+  background-color: rgba(255, 255, 255, 0.05);
+  border-radius: 4px;
+  overflow: hidden;
+  margin-bottom: 6px;
+}
+
+.xp-bar-fill {
+  height: 100%;
+  background: var(--gradient-xp);
+  border-radius: 4px;
+  transition: width 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+  position: relative;
+}
+
+.xp-bar-fill::after {
+  content: '';
+  position: absolute;
+  right: 0;
+  top: 0;
+  bottom: 0;
+  width: 20px;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3));
+  animation: shimmer 2s infinite;
+}
+
+@keyframes shimmer {
+  0% { transform: translateX(-20px); }
+  100% { transform: translateX(20px); }
+}
+
+.xp-text {
+  font-size: 11px;
+  color: var(--text-secondary);
+  text-align: right;
+  font-family: 'Rajdhani', sans-serif;
+  letter-spacing: 1px;
+}
+
+/* 9. Stats Grid */
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.stat-card {
+  padding: 12px 8px;
+  text-align: center;
+  min-width: 0;
+}
+
+.stat-card .card-title,
+.stat-card::before {
+  display: none;
+}
+
+.stat-icon {
+  font-size: 20px;
+  margin-bottom: 4px;
+}
+
+.stat-name {
+  font-family: 'Rajdhani', sans-serif;
+  font-size: 12px;
+  color: var(--text-secondary);
+  text-transform: uppercase;
+  letter-spacing: 2px;
+}
+
+.stat-value {
+  font-family: 'Orbitron', sans-serif;
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin: 4px 0;
+}
+
+.stat-bar {
+  height: 3px;
+  background-color: rgba(255, 255, 255, 0.05);
+  border-radius: 2px;
+  overflow: hidden;
+}
+
+.stat-bar-fill {
+  height: 100%;
+  border-radius: 2px;
+  transition: width 0.8s ease;
+}
+
+.str-fill { background: #ff3366; }
+.end-fill { background: #00ff88; }
+.agi-fill { background: #00d4ff; }
+.vit-fill { background: #ffd700; }
+.wil-fill { background: #7b2ff7; }
+
+/* 10. Daily Summary */
+.summary-stats {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+}
+
+.summary-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 8px 12px;
+  background: rgba(255, 255, 255, 0.02);
+  border-radius: 8px;
+}
+
+.summary-label {
+  font-size: 13px;
+  color: var(--text-secondary);
+}
+
+.summary-value {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text-primary);
+  font-family: 'Rajdhani', sans-serif;
+}
+
+/* 11. System Message */
+.system-message {
+  border-left: 3px solid var(--primary);
+  background: rgba(0, 212, 255, 0.03);
+}
+
+.system-msg-header {
+  font-family: 'Orbitron', sans-serif;
+  font-size: 12px;
+  color: var(--primary);
+  letter-spacing: 3px;
+  margin-bottom: 8px;
+}
+
+.system-msg-text {
+  font-size: 14px;
+  color: var(--text-secondary);
+  line-height: 1.6;
+  font-style: italic;
+}
+
+/* 12. Quest Page */
+.quest-date {
+  color: var(--text-secondary);
+  font-size: 13px;
+}
+
+.quest-xp-summary {
+  display: flex;
+  justify-content: space-around;
+  text-align: center;
+}
+
+.quest-xp-label {
+  font-size: 11px;
+  color: var(--text-secondary);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.quest-xp-value {
+  font-family: 'Orbitron', sans-serif;
+  font-size: 28px;
+  font-weight: 700;
+  color: var(--primary);
+  display: block;
+  margin-top: 4px;
+}
+
+.quest-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 20px;
+}
+
+.quest-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 16px;
+  background-color: var(--bg-card);
+  border-radius: 12px;
+  border: 1px solid var(--border-subtle);
+  cursor: pointer;
+  transition: all 0.3s;
+  user-select: none;
+}
+
+.quest-item:hover {
+  border-color: var(--border-glow);
+}
+
+.quest-item.completed {
+  border-color: rgba(0, 255, 136, 0.3);
+  background: rgba(0, 255, 136, 0.05);
+}
+
+.quest-item.completed .quest-checkbox {
+  background-color: var(--accent-green);
+  border-color: var(--accent-green);
+}
+
+.quest-item.completed .quest-name {
+  text-decoration: line-through;
+  opacity: 0.6;
+}
+
+.quest-checkbox {
+  width: 24px;
+  height: 24px;
+  border-radius: 6px;
+  border: 2px solid var(--text-muted);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.3s;
+  flex-shrink: 0;
+}
+
+.quest-checkbox.checked::after {
+  content: '✓';
+  color: var(--bg-primary);
+  font-weight: bold;
+  font-size: 14px;
+}
+
+.quest-info {
+  flex: 1;
+}
+
+.quest-name {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--text-primary);
+}
+
+.quest-desc {
+  font-size: 11px;
+  color: var(--text-secondary);
+  margin-top: 2px;
+}
+
+.quest-xp {
+  font-family: 'Orbitron', sans-serif;
+  font-size: 14px;
+  color: var(--accent-gold);
+  white-space: nowrap;
+}
+
+/* 13. Confirm Button */
+.quest-actions {
+  padding: 8px 0;
+}
+
+.btn-confirm {
+  width: 100%;
+  padding: 16px;
+  font-family: 'Rajdhani', sans-serif;
+  font-size: 18px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 3px;
+  background: var(--gradient-xp);
+  color: var(--bg-primary);
+  border: none;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: all 0.3s;
+  box-shadow: var(--shadow-glow);
+  position: relative;
+  overflow: hidden;
+}
+
+.btn-confirm:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-glow-strong);
+}
+
+.btn-confirm:active {
+  transform: translateY(0);
+}
+
+.btn-confirm::after {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.1) 0%, transparent 60%);
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+
+.btn-confirm:hover::after {
+  opacity: 1;
+}
+
+.btn-confirm:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  transform: none;
+}
+
+/* 14. Training Page */
+.training-day {
+  color: var(--text-secondary);
+  font-size: 14px;
+  font-family: 'Rajdhani', sans-serif;
+}
+
+.training-nav {
+  display: flex;
+  gap: 4px;
+  margin-bottom: 16px;
+  overflow-x: auto;
+  padding-bottom: 4px;
+}
+
+.training-day-btn {
+  padding: 10px 14px;
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: 8px;
+  color: var(--text-secondary);
+  font-family: 'Rajdhani', sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.training-day-btn.active {
+  background-color: var(--primary);
+  color: var(--bg-primary);
+  border-color: var(--primary);
+  box-shadow: 0 0 15px rgba(0, 212, 255, 0.3);
+}
+
+.training-day-btn.today {
+  border-color: var(--accent-gold);
+}
+
+.training-info {
+  display: flex;
+  gap: 20px;
+}
+
+.training-focus, .training-duration {
+  font-size: 13px;
+  color: var(--text-secondary);
+}
+
+.exercise-card {
+  background-color: var(--bg-card);
+  border-radius: 12px;
+  padding: 16px;
+  margin-bottom: 10px;
+  border: 1px solid var(--border-subtle);
+  transition: all 0.3s;
+}
+
+.exercise-card:hover {
+  border-color: var(--border-glow);
+}
+
+.exercise-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 8px;
+}
+
+.exercise-name {
+  font-family: 'Rajdhani', sans-serif;
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.exercise-difficulty {
+  display: flex;
+  gap: 2px;
+}
+
+.exercise-difficulty .star {
+  color: var(--text-muted);
+  font-size: 12px;
+}
+
+.exercise-difficulty .star.active {
+  color: var(--accent-gold);
+}
+
+.exercise-muscles {
+  font-size: 12px;
+  color: var(--text-secondary);
+  margin-bottom: 8px;
+}
+
+.exercise-details {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.exercise-detail {
+  text-align: center;
+  padding: 8px;
+  background: rgba(255, 255, 255, 0.03);
+  border-radius: 8px;
+}
+
+.exercise-detail-label {
+  font-size: 10px;
+  color: var(--text-secondary);
+  text-transform: uppercase;
+}
+
+.exercise-detail-value {
+  font-family: 'Orbitron', sans-serif;
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--primary);
+}
+
+.exercise-tips {
+  font-size: 12px;
+  color: var(--text-secondary);
+  border-top: 1px solid var(--border-subtle);
+  padding-top: 8px;
+  margin-top: 4px;
+  line-height: 1.5;
+}
+
+.exercise-tips.hidden {
+  display: none;
+}
+
+.exercise-toggle {
+  background: none;
+  border: none;
+  color: var(--primary);
+  font-size: 12px;
+  cursor: pointer;
+  padding: 4px 0;
+  font-family: 'Rajdhani', sans-serif;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.exercise-progression {
+  font-size: 11px;
+  color: var(--secondary);
+  margin-top: 4px;
+  font-style: italic;
+}
+
+/* 15. Rest Timer */
+.rest-timer-container {
+  position: fixed;
+  bottom: 80px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: calc(100% - 32px);
+  max-width: 448px;
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-glow);
+  border-radius: 16px;
+  padding: 20px;
+  z-index: 50;
+  box-shadow: var(--shadow-glow-strong);
+  text-align: center;
+  animation: slideUp 0.3s ease;
+}
+
+.rest-timer-container.hidden {
+  display: none;
+}
+
+.rest-timer-display {
+  font-family: 'Orbitron', sans-serif;
+  font-size: 48px;
+  font-weight: 900;
+  color: var(--primary);
+  text-shadow: 0 0 30px rgba(0, 212, 255, 0.5);
+  margin-bottom: 12px;
+}
+
+.rest-timer-controls {
+  display: flex;
+  gap: 8px;
+  justify-content: center;
+}
+
+.btn-timer {
+  padding: 10px 20px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid var(--border-subtle);
+  border-radius: 8px;
+  color: var(--text-primary);
+  font-family: 'Rajdhani', sans-serif;
+  font-size: 14px;
+  cursor: pointer;
+  transition: all 0.3s;
+}
+
+.btn-timer:hover {
+  border-color: var(--primary);
+  color: var(--primary);
+}
+
+.btn-floating {
+  position: fixed;
+  bottom: 90px;
+  right: 20px;
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  background: var(--gradient-xp);
+  border: none;
+  font-size: 20px;
+  cursor: pointer;
+  box-shadow: var(--shadow-glow);
+  z-index: 49;
+  transition: all 0.3s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.btn-floating:hover {
+  transform: scale(1.1);
+  box-shadow: var(--shadow-glow-strong);
+}
+
+@keyframes slideUp {
+  from { transform: translateY(100%) translateX(-50%); }
+  to { transform: translateY(0) translateX(-50%); }
+}
+
+/* 16. Nutrition Page */
+.nutrition-target {
+  color: var(--text-secondary);
+  font-size: 12px;
+}
+
+.macro-bars {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.macro-item {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.macro-label {
+  font-family: 'Rajdhani', sans-serif;
+  font-size: 13px;
+  color: var(--text-secondary);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.macro-bar {
+  height: 8px;
+  background-color: rgba(255, 255, 255, 0.05);
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.macro-bar-fill {
+  height: 100%;
+  border-radius: 4px;
+  transition: width 0.8s ease;
+}
+
+.protein-fill { background: #00ff88; }
+.carbs-fill { background: #00d4ff; }
+.fat-fill { background: #ffd700; }
+.cal-fill { background: var(--gradient-xp); }
+
+.macro-value {
+  font-size: 12px;
+  color: var(--text-secondary);
+  text-align: right;
+}
+
+.nutrition-tabs, .progress-tabs {
+  display: flex;
+  gap: 4px;
+  margin-bottom: 16px;
+  overflow-x: auto;
+}
+
+.nutrition-tab, .progress-tab {
+  padding: 10px 16px;
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: 8px;
+  color: var(--text-secondary);
+  font-family: 'Rajdhani', sans-serif;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s;
+  white-space: nowrap;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.nutrition-tab.active, .progress-tab.active {
+  background-color: var(--primary);
+  color: var(--bg-primary);
+  border-color: var(--primary);
+}
+
+/* 17. Meal Cards */
+.meal-card {
+  background-color: var(--bg-card);
+  border-radius: 12px;
+  padding: 16px;
+  margin-bottom: 10px;
+  border: 1px solid var(--border-subtle);
+}
+
+.meal-time {
+  font-family: 'Rajdhani', sans-serif;
+  font-size: 11px;
+  color: var(--primary);
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  margin-bottom: 4px;
+}
+
+.meal-name {
+  font-family: 'Rajdhani', sans-serif;
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin-bottom: 8px;
+}
+
+.meal-items {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 8px 0;
+}
+
+.meal-items li {
+  font-size: 13px;
+  color: var(--text-secondary);
+  padding: 3px 0;
+  padding-left: 16px;
+  position: relative;
+}
+
+.meal-items li::before {
+  content: '▸';
+  position: absolute;
+  left: 0;
+  color: var(--primary);
+}
+
+.meal-macros {
+  display: flex;
+  gap: 12px;
+  padding-top: 8px;
+  border-top: 1px solid var(--border-subtle);
+}
+
+.meal-macro {
+  font-size: 11px;
+  color: var(--text-secondary);
+}
+
+.meal-macro span {
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+/* 18. Grocery List */
+.grocery-category {
+  margin-bottom: 16px;
+}
+
+.grocery-category-name {
+  font-family: 'Rajdhani', sans-serif;
+  font-size: 14px;
+  color: var(--primary);
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  margin-bottom: 8px;
+  padding-bottom: 4px;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.grocery-item {
+  font-size: 13px;
+  color: var(--text-secondary);
+  padding: 4px 0;
+  padding-left: 16px;
+  position: relative;
+}
+
+.grocery-item::before {
+  content: '•';
+  position: absolute;
+  left: 0;
+  color: var(--primary);
+}
+
+/* 19. Nutrition Guide */
+.guide-section {
+  margin-bottom: 20px;
+}
+
+.guide-title {
+  font-family: 'Rajdhani', sans-serif;
+  font-size: 16px;
+  color: var(--primary);
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  margin-bottom: 8px;
+}
+
+.guide-text {
+  font-size: 13px;
+  color: var(--text-secondary);
+  line-height: 1.7;
+}
+
+.guide-list {
+  list-style: none;
+  padding: 0;
+}
+
+.guide-list li {
+  padding: 6px 0;
+  font-size: 13px;
+  color: var(--text-secondary);
+  padding-left: 16px;
+  position: relative;
+}
+
+.guide-list li::before {
+  content: '→';
+  position: absolute;
+  left: 0;
+  color: var(--primary);
+}
+
+/* 20. Progress Page */
+.weight-input-group {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.weight-input-group input {
+  flex: 1;
+  padding: 12px;
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: 8px;
+  color: var(--text-primary);
+  font-size: 16px;
+  font-family: 'Rajdhani', sans-serif;
+  outline: none;
+}
+
+.weight-input-group input:focus {
+  border-color: var(--primary);
+  box-shadow: 0 0 10px rgba(0, 212, 255, 0.1);
+}
+
+.btn-primary {
+  padding: 12px 24px;
+  background: var(--gradient-xp);
+  color: var(--bg-primary);
+  border: none;
+  border-radius: 8px;
+  font-family: 'Rajdhani', sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  transition: all 0.3s;
+}
+
+.btn-primary:hover {
+  box-shadow: var(--shadow-glow);
+  transform: translateY(-1px);
+}
+
+/* 21. Weight Chart */
+.weight-chart-container {
+  background-color: var(--bg-card);
+  border-radius: 12px;
+  padding: 16px;
+  margin-bottom: 16px;
+  border: 1px solid var(--border-subtle);
+}
+
+#weight-chart {
+  width: 100%;
+  height: 200px;
+  display: block;
+}
+
+/* 22. Achievement Cards */
+.achievement-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+}
+
+.achievement-card {
+  background-color: var(--bg-card);
+  border-radius: 12px;
+  padding: 16px;
+  text-align: center;
+  border: 1px solid var(--border-subtle);
+  transition: all 0.3s;
+  position: relative;
+  overflow: hidden;
+}
+
+.achievement-card.locked {
+  opacity: 0.4;
+  filter: grayscale(0.8);
+}
+
+.achievement-card.unlocked {
+  border-color: rgba(255, 215, 0, 0.3);
+}
+
+.achievement-card.unlocked::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at center, rgba(255, 215, 0, 0.05) 0%, transparent 70%);
+}
+
+.achievement-icon {
+  font-size: 32px;
+  margin-bottom: 8px;
+  display: block;
+}
+
+.achievement-name {
+  font-family: 'Rajdhani', sans-serif;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: var(--text-secondary);
+}
+
+.achievement-desc {
+  font-size: 10px;
+  color: var(--text-muted);
+  margin-top: 4px;
+}
+
+/* 23. Body Measurements */
+.measurement-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+}
+
+.measurement-input-group {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.measurement-input-group label {
+  font-size: 12px;
+  color: var(--text-secondary);
+  font-family: 'Rajdhani', sans-serif;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.measurement-input-group input {
+  padding: 10px;
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: 8px;
+  color: var(--text-primary);
+  font-size: 14px;
+  outline: none;
+}
+
+.measurement-input-group input:focus {
+  border-color: var(--primary);
+}
+
+.btn-save-measurements {
+  margin-top: 12px;
+  width: 100%;
+}
+
+/* 24. Quest Log */
+.quest-log-entry {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 8px 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.03);
+  font-size: 13px;
+}
+
+.quest-log-date {
+  color: var(--text-secondary);
+}
+
+.quest-log-xp {
+  font-family: 'Orbitron', sans-serif;
+  color: var(--accent-gold);
+  font-size: 13px;
+}
+
+.quest-log-status {
+  font-size: 12px;
+}
+
+/* 25. Overview Stats */
+.overview-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+  margin-bottom: 16px;
+}
+
+.overview-card {
+  background-color: var(--bg-card);
+  border-radius: 12px;
+  padding: 16px;
+  text-align: center;
+  border: 1px solid var(--border-subtle);
+}
+
+.overview-value {
+  font-family: 'Orbitron', sans-serif;
+  font-size: 24px;
+  font-weight: 700;
+  color: var(--primary);
+  display: block;
+}
+
+.overview-label {
+  font-size: 11px;
+  color: var(--text-secondary);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin-top: 4px;
+  display: block;
+}
+
+/* 26. Tracker Form */
+.tracker-form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.tracker-input-group {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.tracker-input-group label {
+  font-size: 12px;
+  color: var(--text-secondary);
+  font-family: 'Rajdhani', sans-serif;
+  text-transform: uppercase;
+}
+
+.tracker-input-group input,
+.tracker-input-group select {
+  padding: 12px;
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: 8px;
+  color: var(--text-primary);
+  font-size: 14px;
+  outline: none;
+}
+
+.tracker-input-group input:focus,
+.tracker-input-group select:focus {
+  border-color: var(--primary);
+}
+
+.tracker-logged {
+  margin-top: 12px;
+}
+
+.tracker-entry {
+  display: flex;
+  justify-content: space-between;
+  padding: 8px 12px;
+  background: rgba(255, 255, 255, 0.02);
+  border-radius: 6px;
+  margin-bottom: 4px;
+  font-size: 13px;
+}
+
+.tracker-entry-name {
+  color: var(--text-primary);
+}
+
+.tracker-entry-macros {
+  color: var(--text-secondary);
+  font-size: 12px;
+}
+
+.tracker-entry-remove {
+  background: none;
+  border: none;
+  color: var(--accent-red);
+  cursor: pointer;
+  font-size: 14px;
+  padding: 0 4px;
+}
+
+/* 27. Phase Milestones */
+.phase-timeline {
+  position: relative;
+  padding-left: 24px;
+}
+
+.phase-timeline::before {
+  content: '';
+  position: absolute;
+  left: 8px;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  background: var(--border-subtle);
+}
+
+.phase-item {
+  position: relative;
+  margin-bottom: 20px;
+  padding-left: 16px;
+}
+
+.phase-item::before {
+  content: '';
+  position: absolute;
+  left: -20px;
+  top: 4px;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  border: 2px solid var(--text-muted);
+  background: var(--bg-primary);
+}
+
+.phase-item.active::before {
+  border-color: var(--primary);
+  background: var(--primary);
+  box-shadow: 0 0 10px var(--primary);
+}
+
+.phase-item.completed::before {
+  border-color: var(--accent-green);
+  background: var(--accent-green);
+}
+
+.phase-name {
+  font-family: 'Rajdhani', sans-serif;
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.phase-range {
+  font-size: 12px;
+  color: var(--text-secondary);
+}
+
+.phase-desc {
+  font-size: 13px;
+  color: var(--text-secondary);
+  margin-top: 4px;
+}
+
+/* 28. Responsive Adjustments */
+@media (max-width: 400px) {
+  .stats-grid {
+    grid-template-columns: repeat(5, 1fr);
+    gap: 4px;
+  }
+  .achievement-grid {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 4px;
+  }
+  .stat-value {
+    font-size: 16px;
+  }
+  .stat-name {
+    font-size: 10px;
+  }
+}
+
+@media (min-width: 481px) {
+  /* Keep max-width constraint for app to maintain mobile layout on desktop */
+}
+
+/* 29. Utility Classes */
+.hidden { display: none; }
+.text-primary-color { color: var(--primary); }
+.text-success { color: var(--accent-green); }
+.text-warning { color: var(--accent-orange); }
+.text-danger { color: var(--accent-red); }
+.text-gold { color: var(--accent-gold); }
+.text-center { text-align: center; }
+.mt-8 { margin-top: 8px; }
+.mt-16 { margin-top: 16px; }
+.mb-8 { margin-bottom: 8px; }
+.mb-16 { margin-bottom: 16px; }
+
+/* 30. Animations */
+.pulse {
+  animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+  0% { box-shadow: none; }
+  50% { box-shadow: 0 0 15px rgba(0, 212, 255, 0.3); }
+  100% { box-shadow: none; }
+}
+
+.glow-text {
+  animation: glowText 2s ease-in-out infinite alternate;
+}
+
+@keyframes glowText {
+  from { text-shadow: none; }
+  to { text-shadow: 0 0 20px var(--primary); }
+}
