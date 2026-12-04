@@ -1,4 +1,7 @@
-# ultimate-life-form
+# Ultimate Life Form
 
-AI Assistant & Automation System
+An **AI Assistant & Personal Automation System** built to streamline daily workflows, task execution, and intelligent automation.
 
+## Key Capabilities
+- Modular automation pipelines and assistant utilities.
+- Designed for extensibility across local tools and APIs.
